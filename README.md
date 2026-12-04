@@ -8,7 +8,6 @@ My agent skills and coding preferences. Codex-only workflows are marked below.
 | [simplified](skills/shared/simplified/SKILL.md) | Cross-agent | Review and simplify TypeScript code. |
 | [git-workflow](skills/shared/git-workflow/SKILL.md) | Cross-agent | Handle issues, commits, pull requests, and stacks. |
 | [issue-brief](skills/shared/issue-brief/SKILL.md) | Cross-agent | Find and explain an open-source bug worth working on. |
-| [issue-review-workflow](skills/shared/issue-review-workflow/SKILL.md) | Cross-agent | Coordinate independent reviews of issues and fixes. |
 | [ablation-experiment](skills/shared/ablation-experiment/SKILL.md) | Cross-agent | Test whether code or a design choice is necessary. |
 | [node-modules-inspector](skills/shared/node-modules-inspector/SKILL.md) | Cross-agent | Inspect dependency duplicates, sizes, and maintenance opportunities. |
 | [codex-downgrade](skills/codex/codex-downgrade/SKILL.md) | Codex only | Audit the serving model using local Codex sessions and routing evidence. |
