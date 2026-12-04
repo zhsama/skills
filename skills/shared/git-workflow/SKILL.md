@@ -26,7 +26,7 @@ Use the available GitHub connector for supported remote operations and GitHub CL
 | Create, inspect, repair, or publish a PR stack | [Stacks](references/stacks.md), plus the commit/PR reference when needed |
 | Review a diff or PR; handle review feedback | [Review](references/review.md) |
 
-Do not load every reference for a single operation. Code-quality review may use `simplified` when it is available; the review reference also works without that skill. Use `issue-brief` for a requested learning-oriented issue selection and `issue-review-workflow` when the user requests that independent review and approval process, not for every ordinary issue.
+Do not load every reference for a single operation. Code-quality review may use `simplified` when it is available; the review reference also works without that skill. Use `issue-brief` for a requested learning-oriented issue selection.
 
 ## Authorization and Completion
 
