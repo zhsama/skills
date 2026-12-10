@@ -15,8 +15,7 @@
 
 ## Delegation
 
-- **Delegation judgment**: Decide whether to delegate based on task boundaries, complexity, context handoff cost, and parallel benefit. A complete plan alone does not require subagents. Size the team to the work.
-- **Worker models**: In Codex, Sol Max is optional only for executing a complete implementation or test plan with settled scope, approach, and acceptance checks. Use `sol-max-subagents` if Sol is selected for that work. Keep planning, investigation, and review with the lead or a non-Sol worker, even when a review checklist exists. The lead owns final acceptance.
+- **Delegation judgment**: Decide whether to delegate based on task boundaries, complexity, context handoff cost, and parallel benefit. A complete plan alone does not require subagents. Size the team to the work. Keep planning, investigation, and review with the lead. The lead owns final acceptance.
 
 ## Evidence and Review
 
