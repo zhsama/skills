@@ -52,12 +52,11 @@ Do not stop at the first technically possible option. A platform API, installed 
 
 ## Contracts and Recovery
 
-- Define trust by runtime boundary, validation, and versioned contract, not by whether a system is internally owned.
-- Validate untrusted input at the owning boundary, then keep the validated internal contract strict.
-- Flag fallbacks that make invalid required data look valid.
-- Accept deliberate product defaults, cache misses, feature detection, graceful degradation, retries, migrations, and external recovery when their semantics are explicit.
-- Catch errors where code can shape a response, retry, cancel, clean up, add operational context, or translate an external failure.
-- Do not catch errors merely to log and return `null`, `undefined`, an empty collection, placeholder success, or stale data without declared semantics.
+Base trust on validation and the versioned runtime contract. Even internal services can cross a trust boundary. Validate inputs at the responsible boundary and rely on those guarantees until something can invalidate them. Stop the affected operation at the first confirmed violation, preserving the cause and useful context.
+
+For a guard or fallback, identify a reachable failure and the caller's expected outcome. Distinguish legitimate absence or a documented default from a failure disguised as success. Recovery must leave state consistent and satisfy the promised behavior.
+
+Let errors propagate unless this layer can recover, clean up, translate the failure for a caller, or add essential diagnostic context. Flag repeated wrapping or logging that obscures the origin.
 
 ## Severity
 

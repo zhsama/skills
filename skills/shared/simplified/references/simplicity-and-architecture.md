@@ -2,58 +2,31 @@
 
 ## Clean-Code Standard
 
-Judge simplicity by the amount of behavior a reader must hold in mind, not by raw line count.
+Minimize what a maintainer must understand and keep in sync across all affected callers. Compare diff size only after accounting for correctness, ownership, and ongoing maintenance.
 
-Prefer:
-
-- Fewer concepts, mutable states, configuration paths, compatibility branches, and sources of truth.
-- Cohesive modules whose code changes for the same reason.
-- Explicit dependency direction and narrow public surfaces.
-- Local reasoning: the code needed to understand a behavior stays near its owner.
-- Direct code until an abstraction names a real concept, enforces a contract, removes semantic duplication, or isolates a volatile boundary.
-- Comments that explain constraints, reasons, protocols, or non-obvious transitions rather than restating syntax.
-- Precise, consistent names over either verbosity or artificial brevity.
-
-Apply DRY to duplicated semantics and business rules, not merely similar syntax. Do not force together behaviors with different owners or change reasons.
-
-Treat file size as an investigation signal. Split when a file mixes unrelated responsibilities, state machines, runtimes, lifecycles, or change directions; do not split only to meet a line threshold.
-
-For concrete changes to comments, types, constants, or import aliases, use [the source-organization checklist](simplification-candidates.md#source-organization). File extraction must clarify an owner or consumer boundary rather than follow a mandatory `types.ts` or `constants.ts` convention.
+- Prefer one source of truth, fewer mutable states, narrow public surfaces, and explicit dependencies.
+- Keep behavior near its owner. Split files when responsibilities, lifecycles, or reasons to change diverge.
+- Use precise names and reserve comments for non-obvious constraints or transitions. See the [source-organization checklist](simplification-candidates.md#source-organization).
 
 ## Ownership Pass
 
-Identify:
+Identify the rule callers rely on. Before choosing a path, find the closest comparable file and check how callers reach it. Search across features and packages by behavior, types, and operations to catch equivalents with different names.
 
-1. The behavior and invariant being reviewed.
-2. The module, package, runtime, schema, service, store, adapter, or component that can enforce it for every caller.
-3. The allowed dependency direction.
-4. The public API and private implementation surface.
-5. The validation and migration boundary.
+If a future fix would have to land in multiple apps together, give the shared rule one owner. Prefer an existing package's public API. If the rule lives in one app, consider extracting just that rule into a module both can depend on. Keep independently changing policies local.
 
-Flag caller-side repairs when the owning boundary can enforce the rule once. Flag duplicate contracts across runtimes when they must remain synchronized but have no single source or invariant test.
+Repeated caller workarounds can point to a faulty model or API. Compare the design with a simpler representation or contract. For a plausible change grounded in actual use, trace which callers, packages, or stored data would need migration. Hide replaceable decisions and avoid building speculative extension points.
 
 ## Module and Package Boundaries
 
-- Classify the artifact first: application, Node service, browser app, CLI, npm library, monorepo package, or cross-runtime package.
-- Organize by ownership and change cohesion. Feature-first, layer-first, and runtime-first structures are all valid when they reflect real dependency direction.
-- Avoid generic `utils`, `helpers`, `common`, or god-service owners that collect unrelated semantics.
-- Keep platform APIs and I/O at explicit boundaries when this improves portability and testability.
-- Cross-package consumers should use declared public entry points rather than private deep imports.
-- Prefer explicit package exports when they make the public contract reviewable. Do not ban every barrel; judge whether it preserves an intentional API.
-- Extract a package only for a real independent owner, runtime/configuration need, reuse boundary, release boundary, or measured tooling benefit.
-- Use project references when they model a real project graph and improve measured build/editor behavior, not as automatic monorepo ceremony.
+- Compare new directories and local helpers with the closest existing owner. Flag parallel structures or catch-all utilities when they split one responsibility or mix unrelated ones. Cite both paths and the concrete cost.
+- Check runtime targets, dependency direction, and public entry points. Flag private cross-package imports.
+- Keep platform-specific I/O at its boundary. Where runtimes must implement the same contract separately, check for shared contract tests.
+- Extract a package when real consumers, independent ownership, runtime constraints, releases, or measured tooling costs justify it. Prefer extending a suitable existing package first.
+- Use explicit exports where they clarify the public API. Evaluate barrels by the dependencies they expose. Use project references for a real project graph and measured build or editor benefits.
 
 ## Abstractions
 
-One caller or implementation is evidence to inspect, not proof of YAGNI. A single implementation may still justify a contract when it:
-
-- Defines a public API.
-- Isolates a third-party SDK, transport, database, filesystem, worker, native, or platform boundary.
-- Owns a business invariant or state transition.
-- Prevents callers from depending on volatile details.
-- Improves TypeScript object composition or declaration surfaces.
-
-Inline abstractions that only forward calls, rename values, expose unused options, or serve hypothetical extensibility without owning a contract.
+Keep even a single-use abstraction when it names a domain concept, owns an invariant or state transition, isolates a volatile dependency, or defines a useful public API or TypeScript declaration. Inline wrappers whose only job is forwarding, renaming, or exposing unused options.
 
 ## Refactoring
 

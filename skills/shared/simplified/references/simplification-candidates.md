@@ -1,14 +1,12 @@
 # Simplification Candidates
 
-Use this checklist to inspect the requested diff or code. State the change's purpose and the behavior to preserve first. For each relevant piece, consider removing, inlining, or merging it and identify what would concretely break. A written checklist is not required for a small change.
+Start with the requested outcome and its callers. For each relevant candidate, consider removing, inlining, or merging it. Identify the maintenance burden removed and what could break. A small change needs no written checklist.
 
 ## Contract and Ownership
 
-Begin with the behavior's owner and its real consumers. Identify which part of the proposed cleanup would reduce a maintenance obligation: keeping two representations synchronized, tracing a value through forwarding layers, or coordinating a rule across unrelated owners. A candidate needs a concrete explanation of that reduction and the behavior that must remain observable.
-
-Check the candidate against zhsama's existing standards. Keep meaningful domain names and responsibility boundaries even when they have one caller. Share logic when consumers depend on the same rule; similar syntax and a repetition count do not establish that relationship. Preserve options, state, and generic types that actual consumers need, and question those added only for hypothetical uses.
-
-Follow inputs and failure paths before removing checks. A TypeScript annotation does not establish trust at an external boundary. Prefer existing platform or package capabilities for parsing, networking, and native integration; count the obligations a replacement would introduce, not just the dependency it would remove. Assess tests by the regression they detect, and preserve unrelated work outside the authorized cleanup.
+- Check [ownership and reuse](simplicity-and-architecture.md#ownership-pass) before adding or moving code. Retain options, state, and types required by real consumers.
+- Trace inputs and failures through [the responsible boundary](core-review.md#contracts-and-recovery). A TypeScript annotation alone cannot validate external data.
+- Compare the obligations of a replacement with those of the existing platform or package capability. Evaluate tests by the regressions they actually detect.
 
 ## Source Organization
 
@@ -20,13 +18,10 @@ Follow inputs and failure paths before removing checks. A TypeScript annotation 
 
 ## Validation and Decisions
 
-Apply accepted edits in coherent batches. Run focused behavioral checks and the relevant type/lint checks, plus any required repository checks. Repeat or broaden validation when the next edit changes the covered behavior or a failure leaves an unresolved concern.
+For authorized edits, validate each coherent batch with focused behavior, type, and lint checks. Run required repository checks and repeat affected checks when the behavior or evidence changes.
 
-Classify the evidence correctly:
-
-- A behavior regression supports keeping the protection or finding another equivalent implementation.
-- A compile/import failure may mean the candidate was incompletely applied; it does not prove the abstraction is necessary.
-- An environment failure or missing behavioral coverage leaves the conclusion open.
-- A passing test is evidence only for the behavior it exercises. Use caller/contract reasoning as well, and retain uncertain candidates as advice.
+- A behavioral regression supports keeping the protection or finding an equivalent implementation.
+- A compile or import failure can indicate an incomplete edit. An environment failure leaves the question open.
+- A pass supports only the exercised behavior. Check the callers and contract before accepting equivalence.
 
 Report what complexity was removed or retained and why, with observed validation and remaining uncertainty. Diff size may add context, but it is not the objective or proof of correctness.
