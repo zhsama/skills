@@ -20,6 +20,7 @@ Ask only when a material edit would otherwise rest on ambiguous permission or sc
 
 ## Operating Rules and Inputs
 
+- In a Git or development review, reuse the pinned base, candidate, acceptance checks and existing evidence for unchanged inputs. Cover the assigned TypeScript question and return findings and gaps to the caller. Leave publication, staffing and the final verdict to that workflow. A standalone review produces one report.
 - Require an actual target: diff, PR, files, branch, plan, logs, screenshots, trace, or pasted code. When the user implies the current workspace, inspect `git status` plus staged, unstaged, and untracked changes rather than relying on a single diff command.
 - Confirm that the target belongs to the current repository before loading repository instructions or project skills. Treat standalone pasted code, plans, logs, and screenshots as context-free unless linked to the workspace.
 - Inspect the target and follow the callers, tests, and ownership boundaries that bear on the conclusion. Preserve unrelated worktree changes, search beyond the target read-only when needed, and extend the write scope only with explicit authorization.

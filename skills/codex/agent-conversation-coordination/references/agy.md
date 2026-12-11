@@ -2,15 +2,18 @@
 
 ## Identify the conversation
 
-Check `agy --version` and `agy --help`. In 1.5.17, `agy agents` lists agent
-profiles. Get the conversation UUID from its resume command, a prior JSON result,
+Check `agy --version` and `agy --help`. In 1.5.29, `agy agents` lists profiles
+and `agy conversations` manages saved conversations. Check
+`agy conversations list --help` before using `--sort age --limit 20` to narrow the list.
+Get the conversation UUID from its resume command, a prior JSON result,
 or the user's target. For a title, the local CLI cache at
 `~/.gemini/antigravity-cli/cache/conversation_metadata.json` maps IDs under
 `conversations` to summaries. The sibling `last_conversations.json` gives a
 workspace's most recent ID. Treat either lookup as a candidate and confirm the
 requested context against recent user and model turns in its transcript.
 
-The local transcript in 1.5.17 is under the CLI data directory. Record the last
+The cache and log paths below are examples from 1.5.17. Confirm the files and
+event schema in the installed version before relying on them. Record the last
 complete step index before sending. Use the actual data directory if customized.
 
 ```sh

@@ -20,11 +20,13 @@ Choose the first applicable scope in this order.
 3. If the chat or working directory points to a public repository, prefer its upstream. Check the remote and fork relationship.
 4. Otherwise, choose from public projects to which the user has recently submitted PRs.
 
-Use the available GitHub tools or `gh` for identity and current state. Read the repository and version from the task and Git remote rather than hardcoding them. Ask one short question only if the remaining ambiguity would change the result. If access fails, identify the missing evidence and distinguish historical records from current status.
+Discover only the GitHub operations needed for the current question. Use the connector's advertised arguments or `gh` for missing capabilities. Resolve repository and version from the request and remote. If access fails, distinguish historical records from live status. Ask only if remaining ambiguity changes the result.
+
+For a supplied issue, skip experience profiling and candidate selection. Go directly to its discussion, linked changes and code, then [build the evidence](#build-the-evidence).
 
 ## Select an issue
 
-Read the changes, tests, and review feedback in the user's relevant recent PRs. Use their demonstrated understanding to identify what they can already do and where they might need support. Reuse evidence from this chat. Consult a specific past session only when needed. State uncertainty about experience and ask about it only when it would change the choice.
+Start with demonstrated experience in this chat. If the choice still depends on it, inspect a few relevant recent PRs and their tests or review feedback. Consult a specific past session only for a remaining decision-changing gap. State uncertainty about experience.
 
 ### Choose a manageable stretch
 
@@ -47,7 +49,7 @@ Prefer a real defect with clear expected behavior, an identifiable code entry po
 
 Consider the effort needed to understand the problem, prepare the test environment, follow cross-module effects, and resolve design disputes. Changed lines and `good first issue` labels alone are poor measures. Participation in one PR does not establish mastery of an entire area. Ease alone does not justify recommending a documentation move.
 
-Compare a few strong candidates internally. Recommend one by default, or the number the user explicitly requests. Independent searches can run in parallel. Stay within the chosen scope, and exclude work the user is already doing unless they ask to continue it.
+Run independent read-only issue and PR searches in parallel where supported. Deduplicate by repository and number before opening discussions. Compare a small shortlist and recommend one by default, or the number requested. Exclude work the user is already doing unless they ask to continue it.
 
 Read the issue body, comments, assignees, linked PRs, cross-references, and current code. An unassigned issue can already be claimed. A closed issue or PR is not proof that the current behavior was fixed. Check whether maintainers are still debating the expected behavior.
 

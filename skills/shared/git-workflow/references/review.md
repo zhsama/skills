@@ -4,7 +4,9 @@
 
 Pin the repository, base, head, and scope. For a stack, read [Stacks](stacks.md) and review the requested layer's own change. Read the full relevant diff and trace concrete behavior through its callers, configuration, tests, and contract owners.
 
-Use `simplified` for code-quality review when available. Without it, apply repository rules and report only evidence-backed correctness, security, contract, performance, or maintenance issues. Separate personal preferences from blocking defects. Do not make style findings already enforced reliably by tooling.
+Use `simplified` for TypeScript quality checks when applicable. Share the pinned comparison, caller traces and test evidence with any ongoing development review. Run only missing checks and combine duplicate findings in one response. Git workflow owns the comparison and publication scope. A standalone PR review does not start a development cycle.
+
+Report only evidence-backed correctness, security, contract, performance, or maintenance issues. Separate preferences from blocking defects. Omit style findings already enforced reliably by tooling.
 
 Give each finding a precise location, triggering case, impact, evidence or uncertainty, and safe repair direction. Lead with findings and name validation gaps. A request to review stays read-only; experiments or reproductions that need files belong in an isolated, ignored project directory.
 

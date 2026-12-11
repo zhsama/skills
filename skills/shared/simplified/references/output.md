@@ -1,6 +1,6 @@
 # Review Output
 
-Write every review response in Chinese using UTF-8. Lead with findings and keep the summary secondary. Render the headings and examples below in Chinese in the actual report.
+Write review responses in Chinese using UTF-8. Lead with findings. Use the example below for a standalone report and omit empty sections. When contributing to another review, use its requested format and give each distinct finding once.
 
 ## Finding Shape
 

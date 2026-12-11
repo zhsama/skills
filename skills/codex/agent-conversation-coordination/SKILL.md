@@ -1,9 +1,11 @@
 ---
 name: agent-conversation-coordination
-description: "Use when the user asks Codex to coordinate with another agent in an existing conversation. Relay findings, align plans, or follow up there and verify the agent’s reply. Supports local Claude Code and Antigravity CLI (agy) conversations."
+description: "Relay a handoff to an existing local Claude Code or Antigravity CLI (agy) conversation and verify its reply. Excludes native Codex subagents and new review assignments."
 ---
 
 # Agent Conversation Coordination
+
+For a native Codex subagent, use its handle in the original parent chat and the host's message or follow-up operation. If that handle cannot be reached, report the gap. Never substitute an external conversation for a native handle. New reviewers belong to the calling workflow.
 
 Contact the other agent in the conversation the user identified. Apply the shared scope and
 handoff guidance below. For Antigravity CLI, follow the [agy procedure](references/agy.md)
