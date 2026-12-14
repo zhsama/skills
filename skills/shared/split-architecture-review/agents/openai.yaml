@@ -1,0 +1,4 @@
+interface:
+  display_name: "Split Architecture Review"
+  short_description: "Audit architecture splits, migrations, and proxy boundaries"
+  default_prompt: "Use $split-architecture-review to audit this architecture split or migration read-only with base-vs-PR attribution."
