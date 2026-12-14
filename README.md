@@ -9,6 +9,7 @@ My agent skills and coding preferences. Codex-only workflows are marked below.
 | [git-workflow](skills/shared/git-workflow/SKILL.md) | Cross-agent | Handle issues, commits, pull requests, and stacks. |
 | [issue-brief](skills/shared/issue-brief/SKILL.md) | Cross-agent | Find and explain an open-source bug worth working on. |
 | [ablation-experiment](skills/shared/ablation-experiment/SKILL.md) | Cross-agent | Test whether code or a design choice is necessary. |
+| [dead-code-and-test-cleanup](skills/shared/dead-code-and-test-cleanup/SKILL.md) | Cross-agent | Remove dead TypeScript/JavaScript code and low-value Vitest tests with AST/Knip scripts and mutation probes. |
 | [node-modules-inspector](skills/shared/node-modules-inspector/SKILL.md) | Cross-agent | Inspect dependency duplicates, sizes, and maintenance opportunities. |
 | [codex-downgrade](skills/codex/codex-downgrade/SKILL.md) | Codex only | Audit the serving model using local Codex sessions and routing evidence. |
 | [agent-conversation-coordination](skills/codex/agent-conversation-coordination/SKILL.md) | Codex only | Coordinate with another agent in its existing conversation and verify its reply. Supports Claude Code and agy. |
