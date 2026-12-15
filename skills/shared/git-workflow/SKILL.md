@@ -30,8 +30,9 @@ Do not load every reference for a single operation. Code-quality review may use 
 
 ## Authorization and Completion
 
-- A request for a PR description produces text. A request to open a PR authorizes the necessary scoped commits and branch push unless the user restricts them. Preserve an explicitly requested draft state.
+- A request for a PR description produces text. A request to open a PR authorizes the necessary scoped atomic commits and branch push unless the user restricts them. Preserve an explicitly requested draft state.
 - Commit, push, label, close, comment, resolve a review thread, and submit a formal GitHub review only within the requested operation or an established authorization. A review in chat does not publish a review.
+- Split changes into atomic commits—one coherent, self-contained logical change per commit—instead of bundling multiple changes into one large commit. This applies both to direct commit requests and when committing uncommitted changes before pushing for a PR.
 - Every commit must be cryptographically signed (GPG or SSH). Never bypass signing (such as `--no-gpg-sign`); if signing is unconfigured or fails, stop and report the blocker instead of creating an unsigned commit.
 - Never merge or enable auto-merge without authorization for the specific PRs. Passing checks and approval do not supply it.
 - Never force-push without explicit authorization to rewrite the published history of the specific branches, including force operations hidden inside a stack command. Report a rejected normal push instead of forcing it.

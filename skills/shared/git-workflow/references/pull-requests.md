@@ -25,7 +25,7 @@ Never fabricate screenshots or validation. Do not claim that a passing check cov
 
 ## Publish and Verify
 
-Opening a PR includes the necessary authorized commit and push work. A description-only request stops at the draft text. If the user requests a draft PR, create it as a draft and leave it there until asked to mark it ready.
+Opening a PR includes the necessary authorized commit and push work. When uncommitted changes remain before opening or updating a PR, split them into signed atomic commits instead of bundling everything into one large commit, then push to the remote branch. A description-only request stops at the draft text. If the user requests a draft PR, create it as a draft and leave it there until asked to mark it ready.
 
 With `gh` CLI commands, write the exact body into an ignored temporary file and pass `--body-file` to avoid multiline shell interpolation; when using a fallback structured tool, pass structured arguments for title and body. Reuse an existing PR instead of creating a duplicate.
 

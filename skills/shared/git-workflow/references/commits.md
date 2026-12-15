@@ -4,7 +4,7 @@
 
 Read status, the staged and unstaged diffs, relevant untracked files, and the recent commit convention. Identify the authorized change before staging. Stage explicit paths or hunks when other work is present; do not sweep unrelated files into the commit.
 
-Keep each commit coherent and independently reviewable. Separate unrelated fixes and dependency changes. Keep the production change, its regression test, and required documentation together when they establish one behavior. Split or reorder unpublished commits only when organizing history is in scope; do not silently rewrite published commits.
+Split changes into atomic commits so each commit represents one coherent, independently reviewable logical change rather than bundling multiple changes into a single large commit. This applies both to direct commit requests and when committing uncommitted changes before pushing for a PR. Separate unrelated fixes, refactors, and dependency changes. Keep a production change, its regression test, and required documentation together when they establish one atomic behavior. Split or reorder unpublished commits when organizing history is in scope; do not silently rewrite published commits.
 
 ## Validate and Commit
 
