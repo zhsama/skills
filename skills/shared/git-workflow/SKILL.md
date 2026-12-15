@@ -1,7 +1,7 @@
 ---
 name: git-workflow
 description: "Handle Git and GitHub issues, commits, pull requests, review delivery, and stacked PRs using zhsama's workflow. Use gh stack for stacks and load only the reference for the requested operation. Analysis and description drafts stay read-only."
-compatibility: "Local operations require Git with commit signing configured. GitHub operations require repository access through GitHub CLI (preferred) or a fallback connector; stacked PR operations require gh stack."
+compatibility: "Local operations require Git with commit signing configured. GitHub operations require repository access through GitHub CLI; stacked PR operations require gh stack."
 ---
 
 # Git Workflow
@@ -14,7 +14,7 @@ Confirm the repository, remotes, current branch, target base, worktree status, a
 
 Prefix new branches, worktree names, and PR titles with a clear type such as `feat/`, `fix/`, `perf/`, `refactor/`, or `chore/`. Commit messages follow the repository's established convention.
 
-Prefer GitHub CLI (`gh`) for remote GitHub operations; fall back to an available GitHub connector only when `gh` is unavailable or cannot perform the operation. Use `gh stack` for stacked PR operations. Check installed command help before relying on version-specific behavior.
+Use GitHub CLI (`gh`) for remote GitHub operations and `gh stack` for stacked PR operations. Check installed command help before relying on version-specific behavior.
 
 ## Load on Demand
 
