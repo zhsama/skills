@@ -39,7 +39,6 @@
 
 ## Testing and Validation
 
-- **Isolated temp artifacts**: Store all agent-generated test artifacts, logs, audit evidence, and backups in a git-ignored, project-scoped temp directory—never in `~/Downloads` unless explicitly requested.
 - **Test behavior, not implementation**: Add tests for realistic regressions, non-trivial invariants, boundary conditions, and concrete bugs—preferably extending existing boundary tests. Do not write tests solely to bump coverage or mirror literals, static mappings, and trivial control flow, unless the absence of a removed feature is itself an observable contract.
 - **Deterministic concurrency**: Use deterministic coordination or controlled clocks/schedulers instead of `sleep`.
 
