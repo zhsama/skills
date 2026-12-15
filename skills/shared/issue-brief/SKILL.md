@@ -20,7 +20,7 @@ Choose the first applicable scope in this order.
 3. If the chat or working directory points to a public repository, prefer its upstream. Check the remote and fork relationship.
 4. Otherwise, choose from public projects to which the user has recently submitted PRs.
 
-Discover only the GitHub operations needed for the current question. Use the connector's advertised arguments or `gh` for missing capabilities. Resolve repository and version from the request and remote. If access fails, distinguish historical records from live status. Ask only if remaining ambiguity changes the result.
+Use GitHub CLI (`gh`) for only the GitHub operations needed for the current question. Resolve repository and version from the request and remote. If access fails, distinguish historical records from live status. Ask only if remaining ambiguity changes the result.
 
 For a supplied issue, skip experience profiling and candidate selection. Go directly to its discussion, linked changes and code, then [build the evidence](#build-the-evidence).
 
