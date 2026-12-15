@@ -45,6 +45,6 @@
 ## Git Workflow
 
 - **Conventional naming**: Prefix branches, worktrees, and PR titles with a clear type (`feat/`, `fix/`, `perf/`, `refactor/`, `chore/`).
-- **Atomic commits**: Keep each commit coherent, independently reviewable, and free of unrelated changes. Ensure all relevant tests and pre-commit checks pass before committing, and report the commit hash and validation results afterward.
+- **Atomic commits**: Keep each commit coherent, independently reviewable, and free of unrelated changes. Always split work into atomic commits instead of bundling changes into one large commit—both on direct commit requests and when committing uncommitted changes before pushing for a PR. Ensure all relevant tests and pre-commit checks pass before committing, and report the commit hash and validation results afterward.
 - **Informative descriptions**: Write commit and PR descriptions that explain both the change and its context.
 - **Protect shared history**: Never force-push unless explicitly instructed to rewrite history on that specific branch. If a push fails as non-fast-forward, stop and report it.
