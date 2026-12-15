@@ -26,10 +26,10 @@ Before any of these commands, enumerate **every** branch it can push, even when 
 
 ## Create or Update a Stack
 
-Create coherent typed branches and commits, then register or extend the stack using `gh stack`. Prepare the title and body for every PR being published. Use the installed command's supported non-interactive or editor flow and verify the resulting draft state rather than assuming a default. If titles/bodies are generated automatically, update them to the reviewed descriptions through supported GitHub operations.
+Create coherent typed branches and signed commits, then register or extend the stack using `gh stack`. Prepare the title and body for every PR being published. Use the installed command's supported non-interactive or editor flow and verify the resulting draft state rather than assuming a default. If titles/bodies are generated automatically, update them to the reviewed descriptions through supported GitHub operations.
 
 Keep review fixes in the owning layer. Adding a new top layer is appropriate for a genuinely separate change, not to hide an incomplete lower layer. If fixing a lower layer requires rewriting already published descendants, make that consequence and the affected branches explicit before proceeding.
 
-Before rebasing or resolving conflicts, record the affected tips. Preserve valid changes from both sides and check parent/child diffs after resolution. Do not claim a top-layer test proves that each intermediate layer builds independently; verify the layers whose behavior or dependencies changed.
+Before rebasing or resolving conflicts, record the affected tips. Preserve valid changes from both sides, keep rewritten commits signed, and check parent/child diffs after resolution. Do not claim a top-layer test proves that each intermediate layer builds independently; verify the layers whose behavior or dependencies changed.
 
-After publication, read back every affected PR's base, head, title, body, draft state, and stack links. Confirm review fixes still appear in the correct layer. Report any partial push/update and the exact layers that remain. Leave merging and auto-merge alone unless separately authorized.
+After publication, read back every affected PR's base, head, title, body, draft state, and stack links. Confirm review fixes still appear in the correct layer. Report any partial push/update and the exact layers that remain. If temporary PR or validation artifacts remain, list their paths and ask the user whether to delete them instead of removing them silently. Leave merging and auto-merge alone unless separately authorized.

@@ -8,11 +8,11 @@ Keep each commit coherent and independently reviewable. Separate unrelated fixes
 
 ## Validate and Commit
 
-Run the checks required by the repository and the focused checks that exercise the changed behavior. Inspect the final staged diff and run `git diff --cached --check`. Do not disable hooks or weaken checks to get a commit through.
+Run the checks required by the repository and the focused checks that exercise the changed behavior. Inspect the final staged diff and run `git diff --cached --check`. Every commit must be cryptographically signed (using `git commit -S` or active `commit.gpgsign=true`). Do not disable hooks, bypass signing (`--no-gpg-sign`), or weaken checks to get a commit through; if signing is unconfigured or fails, stop and report it instead of creating an unsigned commit.
 
 When formatting or hooks change files, inspect those changes, preserve any unstaged work, and ensure the relevant validation covers the final staged content. Reuse valid observations for unchanged content instead of repeating every expensive check without cause.
 
-Use a concise message explaining the change and its reason, following the repository's convention. After committing, inspect the commit's changed paths and worktree status. Report the hash and the actual validation performed. A commit request alone does not authorize a push.
+Use a concise message explaining the change and its reason, following the repository's convention. After committing, confirm the commit carries a signature (`git show --no-patch --pretty=raw HEAD` showing `gpgsig`, or `git log -1 --show-signature` when verification keys are configured), inspect the commit's changed paths and worktree status, and report the hash, signature status, and actual validation performed. A commit request alone does not authorize a push.
 
 ## Push
 

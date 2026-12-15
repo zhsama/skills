@@ -27,6 +27,6 @@ Never fabricate screenshots or validation. Do not claim that a passing check cov
 
 Opening a PR includes the necessary authorized commit and push work. A description-only request stops at the draft text. If the user requests a draft PR, create it as a draft and leave it there until asked to mark it ready.
 
-Use structured tool arguments for title and body. With CLI commands, write the exact body into an ignored temporary file and pass `--body-file`; avoid multiline shell interpolation. Reuse an existing PR instead of creating a duplicate.
+With `gh` CLI commands, write the exact body into an ignored temporary file and pass `--body-file` to avoid multiline shell interpolation; when using a fallback structured tool, pass structured arguments for title and body. Reuse an existing PR instead of creating a duplicate.
 
-After creation or update, read back the title, base, head, draft state, rendered description, and linked evidence. Report the PR URL, commit hash, validation, and remaining checks. Handling later review comments, merging, or enabling auto-merge are separate operations governed by the requested scope.
+After creation or update, read back the title, base, head, draft state, rendered description, and linked evidence. Report the PR URL, commit hash, validation, and remaining checks. If temporary PR bodies, validation logs, screenshots, or other verification artifacts were generated, list their paths and ask the user whether to delete them instead of removing them silently. Handling later review comments, merging, or enabling auto-merge are separate operations governed by the requested scope.
