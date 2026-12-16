@@ -118,10 +118,10 @@ When a source directory moves, update README links, tests, CI paths, and any loc
 
 ```sh
 npx skills list -g -a codex
-codex plugin list
+codex plugin list --marketplace zhsama-skills
 ```
 
-For project installs, omit `-g`. Confirm that the requested skill files and referenced resources exist, links resolve, and the CLI's installation records point to the intended source. For the Codex-only plugin, confirm `codex-tools@zhsama-skills` is installed and enabled in `codex plugin list` and that no stale copies remain under `~/.agents/skills/`. Check actual destinations as well as the listing; shared-directory entries can be visible under more than one agent.
+For project installs, omit `-g`. Confirm that the requested skill files and referenced resources exist, links resolve, and the CLI's installation records point to the intended source. For the Codex-only plugin, pass `--marketplace zhsama-skills` to avoid stalling on remote curated marketplaces, and confirm `codex-tools@zhsama-skills` is installed and enabled with no stale copies remaining under `~/.agents/skills/`. Check actual destinations as well as the listing; shared-directory entries can be visible under more than one agent.
 
 Report which skills, scope, and agents were installed, whether global rules were restored, and any missing runtime capabilities. A successful file installation does not establish that an external service is configured.
 
