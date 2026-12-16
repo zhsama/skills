@@ -10,37 +10,45 @@ My agent skills and coding preferences. Codex-only workflows are marked below.
 | [issue-brief](skills/shared/issue-brief/SKILL.md) | Cross-agent | Find and explain an open-source bug worth working on. |
 | [ablation-experiment](skills/shared/ablation-experiment/SKILL.md) | Cross-agent | Test whether code or a design choice is necessary. |
 | [node-modules-inspector](skills/shared/node-modules-inspector/SKILL.md) | Cross-agent | Inspect dependency duplicates, sizes, and maintenance opportunities. |
-| [codex-downgrade](skills/codex/codex-downgrade/SKILL.md) | Codex only | Audit the serving model using local Codex sessions and routing evidence. |
-| [agent-conversation-coordination](skills/codex/agent-conversation-coordination/SKILL.md) | Codex only | Coordinate with another agent in its existing conversation and verify its reply. Supports Claude Code and agy. |
+| [codex-downgrade](plugins/codex-tools/skills/codex-downgrade/SKILL.md) | Codex plugin (`codex-tools`) | Audit the serving model using local Codex sessions and routing evidence. |
+| [agent-conversation-coordination](plugins/codex-tools/skills/agent-conversation-coordination/SKILL.md) | Codex plugin (`codex-tools`) | Coordinate with another agent in its existing conversation and verify its reply. Supports Claude Code and agy. |
 
-Cross-agent skills still require the tools and platform described in each skill.
-Sources live in `skills/shared/` and `skills/codex/`; skill names and invocation
-commands stay the same.
+Cross-agent skills live in `skills/shared/` and still require the tools and platform described in each skill.
+Codex-only skills live in the `codex-tools` Codex plugin (`plugins/codex-tools/`), so `npx skills` installs only cross-agent skills and never places Codex-only workflows in shared `~/.agents/skills`.
 
 ## Install
 
-Install all public skills globally for Codex:
+### Cross-agent skills
+
+Install all shared public skills globally:
 
 ```sh
 npx skills add zhsama/skills -g -a codex --skill '*'
 ```
 
-Or choose individual skills:
+Or target another agent or choose individual skills:
 
 ```sh
+npx skills add zhsama/skills -g -a claude-code --skill '*'
 npx skills add zhsama/skills -g -a codex --skill git-workflow simplified
 ```
 
-For another agent, select shared skills by name or install only the shared group:
+### Codex-only plugin
+
+Install the Codex-only skills into Codex's own plugin store (`~/.codex/plugins/`):
 
 ```sh
-npx skills add https://github.com/zhsama/skills/tree/main/skills/shared -g -a claude-code --skill '*'
+codex plugin marketplace add zhsama/skills
+codex plugin add codex-tools@zhsama-skills
 ```
 
-For a Codex-only installation from a persistent local checkout, link each selected
-leaf skill directory into `${CODEX_HOME:-$HOME/.codex}/skills`. The CLI's `-a codex`
-destination is shared with other agents; see [AGENTS.md](AGENTS.md) for installation
-and migration details.
+To update the plugin later:
+
+```sh
+codex plugin marketplace upgrade zhsama-skills
+```
+
+See [AGENTS.md](AGENTS.md) for detailed installation, migration, and maintenance instructions.
 
 ## Private skills
 
@@ -66,6 +74,8 @@ separately; installing all public skills does not install these workflows.
 ```text
 $simplified Review the current diff.
 $git-workflow Create a draft pull request.
+$codex-tools:codex-downgrade Audit recent sessions for model changes.
+$codex-tools:agent-conversation-coordination Relay this review to the Claude Code session.
 ```
 
 ## For agents

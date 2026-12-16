@@ -16,7 +16,7 @@ Start with `session` unless the user specifies otherwise. Run `official` only wh
 
 Use `--session-id` if the current session ID is known. Otherwise start with `--sessions 3`.
 
-Resolve the script from this skill's installed directory; the installation may be in Codex's own skill directory or a shared skill directory.
+Resolve the script from this skill's installed directory.
 
 ```bash
 CODEX_AUDIT_SCRIPT="/absolute/path/to/codex-downgrade/scripts/codex_downgrade.py"

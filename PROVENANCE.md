@@ -22,4 +22,4 @@ The initial import preserves the complete installed contents of both skills, inc
 
 The `antfu/skills` references above were reviewed at revision `f63e9ec7bc85f67364b6596c2d29da87e83ce445`. They acknowledge ideas that helped refine these locally written skills. Copied or adapted third-party skill packages, including `node-modules-inspector`, keep their upstream notices with the distributed files.
 
-Distribution uses the existing Vercel Labs skills CLI and the Agent Skills directory format. This repository does not publish an npm package.
+Distribution uses the existing Vercel Labs skills CLI and the Agent Skills directory format for cross-agent skills, and Codex's native plugin format for Codex-only workflows. This repository does not publish an npm package.
