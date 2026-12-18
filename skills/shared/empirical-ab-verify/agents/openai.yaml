@@ -1,0 +1,4 @@
+interface:
+  display_name: "Empirical A/B Verify"
+  short_description: "Verify review claims and fixes live in isolated A/B runs"
+  default_prompt: "Use $empirical-ab-verify to verify these claims in isolated Base vs Candidate live probes with negative controls, then verify clean teardown."

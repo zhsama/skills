@@ -6,6 +6,10 @@ This repository contains skills created or customized for zhsama with assistance
 
 - `ablation-experiment` follows zhsama's workflow for proposing a controlled experiment, obtaining approval before execution, and verifying the original evidence.
 
+- `split-architecture-review` distills cross-project boundary design and review checks for architecture splits, framework migrations, standalone API servers, SPA startup recovery, and reverse-proxy headers, paired with a zero-dependency read-only preflight script (`audit-split-boundary.mjs`). No project source code, private transcripts, or machine-specific paths are copied into the skill.
+
+- `empirical-ab-verify` codifies isolated Base-vs-Candidate (and optional Minimal Patch) live runtime verification with negative controls and strict evidence classification, paired with a zero-dependency Git worktree and port-cleanliness helper (`ab-worktree.mjs`). No project source code, private transcripts, or machine-specific paths are copied into the skill.
+
 - `codex-downgrade` is based on the detector zhsama supplied on 2026-09-08. This repository maintains its model tiers and reporting. Its original author and upstream URL were not supplied.
 
 - `agent-conversation-coordination` records how zhsama uses Codex to coordinate with another agent in its original conversation. Discovery was checked against Claude Code 2.1.325; terminal delivery follows Ghostty's installed scripting dictionary. Exact-ID resume and transcript verification were also exercised with Antigravity CLI 1.5.17. No private transcripts, live session identifiers, or machine-specific paths are included.
