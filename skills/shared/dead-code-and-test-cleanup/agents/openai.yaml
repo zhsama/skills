@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dead Code & Test Cleanup"
+  short_description: "Eliminate dead production code and low-value Vitest tests"
+  default_prompt: "Use $dead-code-and-test-cleanup to audit dead code and low-value Vitest tests in this target before applying changes."
