@@ -2,7 +2,7 @@
 
 ## Risk-Based Tests
 
-Follow the current project's explicit test policy. When no policy overrides it, choose the smallest test level that proves the relevant behavior:
+Follow the project's test policy. Choose the smallest check that reaches the boundary where the failure can occur.
 
 - Unit or property tests for pure algorithms and domain transformations.
 - Integration or contract tests for schemas, databases, RPC, filesystems, queues, caches, SDKs, and runtime boundaries.
@@ -12,24 +12,18 @@ Follow the current project's explicit test policy. When no policy overrides it, 
 - Visual, browser, device, or platform tests for rendering and native behavior.
 - Reproducible benchmarks, traces, or regression budgets for performance changes.
 
-Do not prefer a larger test level when a smaller one proves the contract more reliably, and do not use a small helper test when the risk lives across a boundary.
-
 ## Test Quality
 
-- Assert observable behavior, contract, state transition, or user-visible output rather than incidental implementation details.
-- Keep tests isolated and independently reproducible.
-- Prefer user-facing roles, labels, text, and explicit test contracts over CSS selectors or internal function names in UI tests.
-- Avoid fixtures that hardcode a one-off return merely to satisfy the current implementation.
-- Use deterministic clocks, random seeds, and data ownership when time or ordering matters.
-- Add a failing reproduction before a testable bug fix when practical.
-- Match edge coverage to the actual failure mode: large data, streaming, rapid input, slow network, cancellation, retry, cache staleness, concurrency, or real devices.
+Derive expectations from requirements, real callers, and established behavior before consulting the proposed implementation. Identify what should change and which neighboring cases must keep working. Ask which plausible wrong implementation could still pass.
+
+- Exercise the real behavior or collaboration under test. Substitute only dependencies outside that claim. A fixture that supplies the expected result proves nothing about how it was produced.
+- Assert observable results or state transitions. In UI tests prefer roles, labels, text, and explicit test contracts.
+- Isolate data and control time, randomness, and ordering where relevant. Choose edge cases from actual failure modes.
 
 ## Validation Claims
 
-- Run affected tests first, then the repository's required lint, typecheck, build, integration, or e2e validation.
-- For behavior-preserving simplification, capture the closest relevant baseline when practical and rerun the same observation after editing.
-- Report exact commands and outcomes without dumping full logs unless requested.
-- Do not say validation passed if it was not run or its output was not observed.
-- Record unrun tests, unsupported platforms, missing screenshots, absent traces, and unavailable environments as validation gaps.
+- For a testable bug, reproduce the original behavioral failure before the fix when practical and confirm it passes afterward. Check the failure reason. A broken test setup cannot establish a regression.
+- Compare at-risk existing behavior before and after the change through the same entry point. Cover affected consumers of shared code. Identify missing baseline evidence explicitly.
+- Run focused tests and required repository checks. Report observed commands, results, and material gaps.
 - For refactors, validate public imports, package exports, generated artifacts, route/registry invariants, and stale paths in addition to runtime behavior.
 - For dependency upgrades, validate the migration guide, breaking changes, affected usage, lockfile, declarations, build output, and runtime matrix.

@@ -1,10 +1,6 @@
-# Behavior-Preserving Simplification
+# Cross-Module Simplification
 
-Use these four passes for cross-module simplification or an explicit request for comprehensive simplification.
-
-## Definition
-
-Reduce the behavior a maintainer must hold in mind while preserving observable behavior and public contracts. Apply the rule basis and complexity tags from `core-review.md`. Calling code "functionally correct" selects the quality objective; it does not replace equivalence evidence or validation.
+Use the four passes for cross-module or comprehensive requests. Look for simpler designs even when the current code works. Require observable equivalence for edits made under simplification authority.
 
 ## Target and Behavior Baseline
 
@@ -17,11 +13,9 @@ Reduce the behavior a maintainer must hold in mind while preserving observable b
    - Async ordering, cancellation, cleanup, concurrency, and streaming behavior.
    - State identity, rendering, lifecycle, accessibility, and user-visible behavior.
    - Public types, exports, package boundaries, and supported runtimes.
-4. Search the repository read-only for reuse and the owning boundary. Keep writes inside the authorized target; surface an out-of-scope owner change instead of silently expanding the edit.
+4. Keep writes within the authorized target. Investigate owners outside it read-only.
 
-Complete the baseline when every candidate can name the contract it must preserve and the evidence available to check it.
-
-Use [the candidate checklist](simplification-candidates.md) to inventory the relevant helpers, state, types, files, dependencies, comments, and tests in that target. Use it as input to the passes below, not as a second mandatory full audit.
+Use the [candidate checklist](simplification-candidates.md) to guide the passes on this baseline.
 
 ## Four Independent Passes
 
@@ -39,13 +33,13 @@ Find redundant or derivable state, duplicate sources of truth, dead paths, deep 
 
 Find provably redundant computation, parsing, serialization, I/O, allocation, subscriptions, and retained environments. Distinguish removing objectively duplicate work from claiming a measured performance improvement. Treat reordering, concurrency, caching, memoization, and scheduling as contract-sensitive changes.
 
-### Altitude and Ownership
+### Design and Ownership
 
-Find rules enforced below or above their proper owner, caller-side repairs, repeated special cases, leaked runtime details, wide public surfaces, and abstractions that do not own an invariant or volatile boundary. Prefer the smallest owner-level correction that remains inside the authorized scope.
+Use the [ownership pass](simplicity-and-architecture.md#ownership-pass) to challenge the model, API, and placement behind repeated special cases or leaked implementation details. Check new and moved paths against actual neighboring modules, package exports, and dependency direction.
 
 ## Apply Domain Preferences
 
-- Load `simplicity-and-architecture.md` and use its Clean-Code Standard and Ownership Pass for every candidate.
+- Judge candidates against the [clean-code standard](simplicity-and-architecture.md#clean-code-standard).
 - For TypeScript or schema changes, load `typescript-toolchain.md`; preserve type honesty and keep validation at the owning runtime boundary.
 - For React or web changes, load `react-and-web.md`; verify state derivation, effect purpose, identity, lifecycle, browser support, and accessibility semantics.
 - For dependency, parser, protocol, native, or OS changes, load `dependencies-and-runtime.md`; compare semantic fit and total dependency cost before replacement.
@@ -54,18 +48,10 @@ Find rules enforced below or above their proper owner, caller-side repairs, repe
 
 ## Candidate Record
 
-Return one record per candidate:
+For each finding, cite its lens, location, callers, concrete maintenance cost, owner, and proposed change. Use the rule basis and applicable complexity tags from [core review](core-review.md).
 
-- Lens and exact location.
-- Current concrete complexity cost.
-- Proposed simpler form.
-- Owned concepts, states, sources of truth, dependencies, or paths removed.
-- Behavior-equivalence basis.
-- Rule basis and applicable complexity tags.
-- Required write scope and owner.
-- Validation method and residual risk.
-
-Pure taste, line-count reduction, and syntax similarity are insufficient costs.
+- For an equivalent cleanup, identify what disappears, the write scope, evidence of equivalence, validation, and residual risk.
+- For a design proposal, explain the assumption causing the friction, the alternative, its benefit, and the contract or migration cost. A proposal can be valuable even when it exceeds the edit scope.
 
 ## Independent Discovery and One Writer
 
@@ -77,25 +63,12 @@ Complete discovery when all four passes returned or were executed sequentially, 
 
 ## Preference and Equivalence Gate
 
-Apply a candidate only when all conditions hold:
+Apply only authorized, compatible cleanups with concrete benefit, the right owner, and proportionate evidence for every affected contract dimension. Respect project rules, standards, and verified runtime behavior. Reject speculative abstractions, unjustified dependencies, conflicts between edits, and changes that overwrite unrelated work.
 
-1. It removes a concrete form of owned complexity.
-2. Its behavior-equivalence basis covers every affected contract dimension.
-3. It follows current user instructions, repository rules, standards, and verified runtime contracts.
-4. It uses semantic DRY and the correct owner rather than joining code that only looks similar.
-5. It introduces no speculative abstraction or unjustified dependency.
-6. Its write scope is authorized and does not overwrite unrelated worktree changes.
-7. Its validation is proportionate to the affected behavior.
-8. It does not conflict with another accepted candidate.
-
-Move candidates with a possible behavior, API, schema, error, ordering, accessibility, or compatibility change to an incidental review section. Apply them only under a separately authorized review/fix or implementation objective.
+Leave uncertain equivalence for further verification. Report intentional contract changes as design proposals and suspected bugs separately. Both need explicit authority beyond cleanup before implementation.
 
 ## Editing and Validation
 
-1. Deduplicate candidates and order accepted changes by dependency.
-2. Apply the smallest coherent changes sequentially.
-3. Inspect the diff after each contract-sensitive batch and remove stale imports, exports, paths, configs, and generated references caused by the edit.
-4. Run affected validation in the repository's required order. Reuse the baseline observation when practical. Use focused checks after each batch; broaden or repeat full checks only when the changed contract, an unresolved failure, or repository rules require it. Classify behavior, compilation, and environment failures separately as described in the candidate checklist.
-5. Inspect the final status and diff for scope, contract preservation, and unrelated modifications.
-
-Complete simplification when every accepted candidate was applied or explicitly skipped, every changed behavior surface has an observed validation result or named gap, and the final diff contains only authorized cleanup.
+1. Deduplicate accepted changes and apply coherent batches in dependency order.
+2. Inspect each contract-sensitive diff and clean up stale references caused by the edit. Follow [validation and decisions](simplification-candidates.md#validation-and-decisions) in the repository's required order.
+3. Check final status and diff against the authorized scope. Account for each accepted or skipped item and each affected behavior with an observed result or named gap.

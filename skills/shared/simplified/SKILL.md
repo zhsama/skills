@@ -5,14 +5,14 @@ description: "Review TypeScript ecosystem code, diffs, PRs, plans, architecture,
 
 # Simplified
 
-Review risks or simplify correct code against stable, cross-project TypeScript ecosystem preferences. Keep project history and repository-specific layouts out of this skill. Treat current user instructions, repository rules, exact installed versions, and verified runtime behavior as higher-priority facts.
+Use cross-project TypeScript preferences where current instructions, repository rules, installed versions, and verified runtime behavior leave room for judgment.
 
 ## Intent and Permission
 
 Classify the objective and permission independently from the user's wording:
 
 - `review`: Find correctness, security, contract, architecture, performance, testing, tooling, and maintainability issues.
-- `simplify`: Reduce owned concepts, states, sources of truth, dependencies, branches, and compatibility paths while preserving observable behavior. Focus discovery on quality; route incidental correctness concerns to a separate report without changing them.
+- `simplify`: Reduce maintenance costs while preserving observable behavior. Surface flawed designs as proposals and incidental bugs as separate findings.
 - `read-only`: Use for review, analysis, planning, or simplification advice.
 - `apply`: Use only when the user directly asks to simplify, clean up, fix, or implement an explicit target.
 
@@ -36,15 +36,15 @@ Classify the target's domain and load only the relevant references:
 
 | File | Load when |
 | --- | --- |
-| `references/core-review.md` | Reviews and comprehensive simplifications. Defines evidence, rule basis, minimality, contracts, and review severity. |
+| `references/core-review.md` | Reviews, comprehensive simplifications, or changes to validation and error handling. |
 | `references/simplification-candidates.md` | Any simplification; also source-organization review involving comments, types, constants, or aliases. |
 | `references/simplification-execution.md` | Cross-module simplification or an explicitly requested comprehensive pass. |
-| `references/simplicity-and-architecture.md` | Architecture, abstractions, ownership, module boundaries, or public APIs. |
+| `references/simplicity-and-architecture.md` | Plans, architecture, abstractions, added or moved code, reuse, module boundaries, or public APIs. |
 | `references/typescript-toolchain.md` | TypeScript types, schemas, tsconfig, compiler, lint, module resolution, declaration, or monorepo tooling. |
 | `references/react-and-web.md` | React, frontend, browser, UI, accessibility, CSS, rendering, or web API review. |
 | `references/performance.md` | Runtime, render, bundle, build, cache, streaming, memory, latency, or other performance claims. |
 | `references/dependencies-and-runtime.md` | Dependencies, SDKs, parsing, HTTP, network, sockets, protocols, native, OS, or package publishing. |
-| `references/testing-and-validation.md` | Test changes, bug fixes, CI, or validation that spans multiple behavior boundaries. |
+| `references/testing-and-validation.md` | Test changes, bug fixes, regression risks, CI, or checks spanning multiple boundaries. |
 | `references/output.md` | Before writing a final `review` response. |
 | `references/simplify-output.md` | Before reporting a comprehensive simplification. |
 
@@ -57,12 +57,12 @@ Classify the target's domain and load only the relevant references:
 
 ## Simplify Branch
 
-Read `references/simplification-candidates.md` and identify the actual comparison. For a PR, compare against its target branch; a stack layer uses its parent, not the default branch. For workspace changes, include staged, unstaged, and relevant untracked files. Keep edits within the requested target and the updates needed to complete its cleanup.
+Use `references/simplification-candidates.md` where relevant. Compare a PR to its target branch and a stack layer to its parent.
 
-For a local change such as simplifying one function, inspect the callers and the observable behavior to preserve. Use the candidate checklist only where it applies; do not manufacture a candidate for every row. Run the closest check that exercises the affected behavior and any checks the project requires. Report the change, the basis for equivalence, and the observed result or validation gap.
+For a local change, trace the affected behavior and run the closest check plus required project checks. Report the reduction, evidence of equivalence, and observed result or gap.
 
 For a cross-module change or a request for comprehensive simplification, follow the four passes in `references/simplification-execution.md` under a single behavior contract and write boundary.
 
-With `read-only` permission, return candidates as advice. With `apply` permission, change only candidates with a stated behavior contract, a credible basis for equivalence, and proportionate validation; keep uncertain candidates as advice and report incidental behavior changes separately.
+In read-only mode, return advice. Apply only authorized, behavior-preserving changes supported by caller evidence and proportionate checks. Keep uncertain items as advice. Implementing a change to the contract requires separate authorization.
 
-Ordinary simplification does not automatically become a controlled ablation study. When the user requests experimental evidence comparing variants, use `ablation-experiment` if available and follow its experiment-design and approval process.
+For an explicit request to compare variants experimentally, use `ablation-experiment` when available and follow its approval process.
