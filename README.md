@@ -10,6 +10,7 @@ My agent skills and coding preferences. Codex-only workflows are marked below.
 | [issue-brief](skills/shared/issue-brief/SKILL.md) | Cross-agent | Find and explain an open-source bug worth working on. |
 | [ablation-experiment](skills/shared/ablation-experiment/SKILL.md) | Cross-agent | Test whether code or a design choice is necessary. |
 | [review-page](skills/shared/review-page/SKILL.md) | Cross-agent | Format plans, UI before/after diffs, architecture comparisons, and acceptances into low-friction review pages. |
+| [prune-dead-code](skills/shared/prune-dead-code/SKILL.md) | Cross-agent | Audit and remove unused files, exports, types, and dependencies with Knip. |
 | [codex-downgrade](plugins/codex-tools/skills/codex-downgrade/SKILL.md) | Codex plugin (`codex-tools`) | Audit the serving model using local Codex sessions and routing evidence. |
 
 Cross-agent skills live in `skills/shared/` and still require the tools and platform described in each skill.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prune Dead Code"
+  short_description: "Audit and remove unused files, exports, and deps with Knip"
+  default_prompt: "Use $prune-dead-code to run a Knip dead-code audit, separate confirmed dead code from false positives, and remove only confirmed items when authorized."
