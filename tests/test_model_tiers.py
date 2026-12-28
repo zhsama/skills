@@ -33,6 +33,9 @@ def audit_events(events, ranks=None):
 class ModelTiers(unittest.TestCase):
     def test_reroutes_preserve_identity_and_rank_each_observed_pair(self):
         cases = [
+            ("gpt-6.3-astra", "gpt-6.2-sol", "MODEL_DOWNGRADED"),
+            ("gpt-6.3-astra", "gpt-6.2-astra", "MODEL_SAME_TIER"),
+            ("gpt-6.2-sol", "gpt-6.3-astra", "MODEL_UPGRADED"),
             ("gpt-6-astra", "gpt-6.1-sol", "MODEL_DOWNGRADED"),
             ("gpt-6.1-sol", "gpt-6-astra", "MODEL_UPGRADED"),
             ("gpt-6-sol", "gpt-6.1-sol", "MODEL_SAME_TIER"),

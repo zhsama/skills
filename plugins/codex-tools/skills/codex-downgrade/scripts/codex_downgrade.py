@@ -137,7 +137,10 @@ def cleanup_temp_copies() -> None:
 # ---------------------------------------------------------------------------
 # Product tiers used by this audit. Revisions of the same named tier share a rank.
 MODEL_TIERS: Dict[str, int] = {
+    "gpt-6.3-astra": 100,
+    "gpt-6.2-astra": 100,
     "gpt-6-astra": 100,
+    "gpt-6.2-sol": 90,
     "gpt-6.1-sol": 90,
     "gpt-6-sol": 90,
     "gpt-5.6-sol": 90,
@@ -1969,8 +1972,8 @@ EPILOG = """
 examples
   python codex_downgrade.py session  --session-id 0199c2f4-1a2b-7c3d-8e4f-5a6b7c8d9e0f
   python codex_downgrade.py session  --sessions 10 --json
-  python codex_downgrade.py official --model gpt-6-astra --redact
-  python codex_downgrade.py official --model gpt-6.1-sol --tier-map ranks.json
+  python codex_downgrade.py official --model gpt-6.3-astra --redact
+  python codex_downgrade.py official --model gpt-6.2-sol --tier-map ranks.json
 
 exit codes
   0 clean   2 at risk or incomplete   3 model changed, rerouted or unavailable   1 tool error

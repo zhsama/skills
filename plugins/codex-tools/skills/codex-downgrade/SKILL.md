@@ -23,7 +23,7 @@ CODEX_AUDIT_SCRIPT="/absolute/path/to/codex-downgrade/scripts/codex_downgrade.py
 
 python3 "$CODEX_AUDIT_SCRIPT" session --sessions 3
 python3 "$CODEX_AUDIT_SCRIPT" session --session-id <uuid-or-prefix>
-python3 "$CODEX_AUDIT_SCRIPT" official --model gpt-6-astra
+python3 "$CODEX_AUDIT_SCRIPT" official --model gpt-6.3-astra
 ```
 
 Use `--json` for machine-readable results, `--redact` for a report intended for sharing, and `--evidence` to show the raw evidence.
