@@ -40,16 +40,16 @@ The [CLI reference](https://github.com/vercel-labs/skills/blob/main/docs/command
 
 ### Codex-only plugin
 
-Codex-only workflows (`agent-conversation-coordination` and `codex-downgrade`) are packaged as the `codex-tools` Codex plugin under `plugins/codex-tools/` and indexed by `.agents/plugins/marketplace.json`. A Codex example or `agents/openai.yaml` file alone does not make an otherwise portable skill Codex-only.
+Codex-only workflows (`codex-downgrade`) are packaged as the `codex-tools` Codex plugin under `plugins/codex-tools/` and indexed by `.agents/plugins/marketplace.json`. A Codex example or `agents/openai.yaml` file alone does not make an otherwise portable skill Codex-only.
 
-Install them via Codex's native plugin CLI (checked with `codex-cli 0.178.0`), which keeps them isolated under `${CODEX_HOME:-$HOME/.codex}/plugins/` instead of `~/.agents/skills/`:
+Install it via Codex's native plugin CLI (checked with `codex-cli 0.178.0`), which keeps it isolated under `${CODEX_HOME:-$HOME/.codex}/plugins/` instead of `~/.agents/skills/`:
 
 ```sh
 codex plugin marketplace add zhsama/skills
 codex plugin add codex-tools@zhsama-skills
 ```
 
-For local development before pushing, pass the local checkout path to `codex plugin marketplace add /path/to/skills`. Codex qualifies plugin skills with the plugin namespace: `$codex-tools:agent-conversation-coordination` and `$codex-tools:codex-downgrade`.
+For local development before pushing, pass the local checkout path to `codex plugin marketplace add /path/to/skills`. Codex qualifies plugin skills with the plugin namespace: `$codex-tools:codex-downgrade`.
 
 ## Private workflows
 
@@ -104,10 +104,10 @@ To update the Codex-only plugin from the Git marketplace:
 codex plugin marketplace upgrade zhsama-skills
 ```
 
-If `agent-conversation-coordination` or `codex-downgrade` was previously installed into `~/.agents/skills/` via `npx skills`, remove the legacy shared copies after installing `codex-tools@zhsama-skills`:
+If `codex-downgrade` (or the retired `agent-conversation-coordination`) was previously installed into `~/.agents/skills/` via `npx skills`, remove the legacy shared copies after installing `codex-tools@zhsama-skills`:
 
 ```sh
-npx skills remove -g agent-conversation-coordination codex-downgrade -y
+npx skills remove -g codex-downgrade agent-conversation-coordination -y
 ```
 
 When a source directory moves, update README links, tests, CI paths, and any local links pointing into the checkout. Existing installed copies continue to work. If an older installation record cannot resolve the new source path, reinstall only the affected skill by name from the repository root.

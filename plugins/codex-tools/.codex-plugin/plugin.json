@@ -1,7 +1,7 @@
 {
   "name": "codex-tools",
-  "version": "1.0.0",
-  "description": "Codex-only workflows for agent conversation coordination and local serving-model downgrade auditing.",
+  "version": "1.1.0",
+  "description": "Codex-only workflow for local serving-model downgrade auditing.",
   "author": {
     "name": "zhsama",
     "url": "https://github.com/zhsama"
@@ -12,19 +12,17 @@
   "keywords": [
     "codex",
     "skills",
-    "coordination",
     "model-audit"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Codex Tools",
-    "shortDescription": "Codex-only coordination and model audit workflows",
-    "longDescription": "Codex-only skills for relaying handoffs to existing Claude Code or Antigravity CLI conversations and auditing the serving model of local Codex sessions.",
+    "shortDescription": "Codex-only serving-model audit workflow",
+    "longDescription": "Codex-only skill for auditing the serving model of local Codex sessions and routing evidence.",
     "developerName": "zhsama",
     "category": "Developer Tools",
     "capabilities": [
-      "Read",
-      "Write"
+      "Read"
     ],
     "websiteURL": "https://github.com/zhsama/skills"
   }

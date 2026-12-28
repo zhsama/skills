@@ -12,7 +12,6 @@ My agent skills and coding preferences. Codex-only workflows are marked below.
 | [review-page](skills/shared/review-page/SKILL.md) | Cross-agent | Format plans, UI before/after diffs, architecture comparisons, and acceptances into low-friction review pages. |
 | [node-modules-inspector](skills/shared/node-modules-inspector/SKILL.md) | Cross-agent | Inspect dependency duplicates, sizes, and maintenance opportunities. |
 | [codex-downgrade](plugins/codex-tools/skills/codex-downgrade/SKILL.md) | Codex plugin (`codex-tools`) | Audit the serving model using local Codex sessions and routing evidence. |
-| [agent-conversation-coordination](plugins/codex-tools/skills/agent-conversation-coordination/SKILL.md) | Codex plugin (`codex-tools`) | Coordinate with another agent in its existing conversation and verify its reply. Supports Claude Code and agy. |
 
 Cross-agent skills live in `skills/shared/` and still require the tools and platform described in each skill.
 Codex-only skills live in the `codex-tools` Codex plugin (`plugins/codex-tools/`), so `npx skills` installs only cross-agent skills and never places Codex-only workflows in shared `~/.agents/skills`.
@@ -76,7 +75,6 @@ separately; installing all public skills does not install these workflows.
 $simplified Review the current diff.
 $git-workflow Create a draft pull request.
 $codex-tools:codex-downgrade Audit recent sessions for model changes.
-$codex-tools:agent-conversation-coordination Relay this review to the Claude Code session.
 ```
 
 ## For agents
