@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prune Tests"
+  short_description: "Cut redundant tests via full mutation kill matrix and surface fake tests"
+  default_prompt: "Use $prune-tests to build a full mutation kill matrix for the target tests, separate confirmed redundant tests from protected coverage and fake-test gaps, and delete only confirmed items when authorized."
