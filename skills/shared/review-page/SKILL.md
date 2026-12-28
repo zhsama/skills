@@ -1,6 +1,6 @@
 ---
 name: review-page
-description: "Format high-stakes plans, architecture or workflow comparisons, UI before/after changes, and delivery acceptances into scannable review pages that minimize human reading effort. Use for plan reviews, visual UI A/B diffs, staged deliveries, or when asked for a structured review or comparison page. Skip for simple factual Q&A, trivial edits, or internal refactors with no user-visible choice."
+description: "Format plans, architecture or workflow comparisons, UI before/after changes, delivery acceptances, and exploratory concept or architecture explanations for minimal human reading effort. Use for plan reviews, visual UI A/B diffs, staged deliveries, technical concept/mechanism explanations, or when asked for a structured comparison. Skip cards for simple factual Q&A or trivial edits."
 compatibility: "Pure Markdown across Codex, Antigravity, T3 Code, Claude Code, and Pi. Uses each host's native browser preview, screenshot, diagram, or inline HTML rendering tools; requires no runtime scripts."
 ---
 
