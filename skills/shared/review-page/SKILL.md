@@ -11,8 +11,12 @@ Turn multi-turn agent work into a single scannable page a human can judge in **3
 ## When to use vs. skip
 
 - **Use Plan / Acceptance pages** for plan/design reviews (**Plan Page**), finished deliveries (**Acceptance Page**), architecture/workflow comparisons, UI/visual changes, and genuine multi-option trade-offs.
-- **For exploratory research or concept explanations** (e.g., explaining an architecture, protocol, or ML concept): open with a 1-sentence first-principles core, pair with a clean mechanism diagram or compact comparison table when structure/trade-offs matter, and **do not** apply Plan/Acceptance boilerplate (`needs_user` / verification gates).
-- **Skip cards completely** for simple factual questions, one-line repairs, internal refactors with no user-visible impact, or progress updates — answer directly in 1–3 plain sentences.
+- **Use Visual Explainer mode** for exploratory research, technical surveys, or concept/mechanism explanations (e.g., explaining an ML/system architecture, protocol, or comparing frameworks):
+  1. Lead with a **1-sentence first-principles core** (no encyclopedia intro).
+  2. **Visual first, never ASCII/`text` pseudo-diagrams**: read [references/visual-and-ui-diffs.md](references/visual-and-ui-diffs.md) and render a clean mechanism diagram or side-by-side comparison board using the host's native rendering tool (`html_preview` → inspect PNG via `read_file` → `html_render` on inline-HTML hosts; Mermaid + compact table on Markdown-only hosts).
+  3. **Hard prose budget (≤1 screen below the visual — ~300–600 Chinese chars / ~250 English words)**: cover only the 2–3 load-bearing mechanisms or trade-offs, then offer 2–3 optional follow-up directions instead of dumping a 2,000-word essay.
+  4. **Zero acceptance boilerplate**: do **not** append `Observed verification`, `Residual risks`, or `Decisions needed` sections to learning or survey replies.
+- **Skip cards completely** for simple factual questions, one-line repairs, internal refactors with no user-visible impact, or progress updates — answer directly in 1–3 plain sentences with no `html_render` call.
 
 ## Two page kinds and attention budgets
 
@@ -37,4 +41,4 @@ Choose the page kind that matches the moment. Fewer items are better.
 - **Facts only**: every claim traces to real `git diff`, file paths, or executed command output. Never disguise guesses as observations.
 - **Never attach an unviewed image**: open every captured screenshot or rendered preview yourself (`read_file`) after its last edit before showing it to the user.
 - **Zero process diary**: omit *"first I searched X, then I tried Y"*. Put commands, file paths, and technical trails concisely in verification or supporting specs — not scattered across narrative paragraphs.
-- **Visual & UI comparisons**: read [references/visual-and-ui-diffs.md](references/visual-and-ui-diffs.md) whenever presenting UI Before/After screenshots, interactive split-slider comparisons, or inline HTML/SVG diagrams.
+- **Visual & host-adaptive rendering**: read [references/visual-and-ui-diffs.md](references/visual-and-ui-diffs.md) whenever presenting Before vs. After comparisons, UI screenshots, architecture/flow diagrams, or structured comparison boards — on inline-HTML hosts (`html_preview` + `html_render`), render the visual board natively instead of falling back to ASCII or raw Mermaid blocks.

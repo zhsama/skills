@@ -40,7 +40,7 @@ class ReviewPageSkillTests(unittest.TestCase):
         visual = (SKILL_DIR / "references/visual-and-ui-diffs.md").read_text(encoding="utf-8")
         rules = (ROOT / "rules/AGENTS.md").read_text(encoding="utf-8")
 
-        for phrase in ("When to use vs. skip", "exploratory research or concept explanations", "Plan page", "Acceptance page", "Title each item by what you chose", "Never attach an unviewed image"):
+        for phrase in ("When to use vs. skip", "Use Visual Explainer mode", "never ASCII/`text` pseudo-diagrams", "Hard prose budget", "Plan page", "Acceptance page", "Title each item by what you chose", "Never attach an unviewed image"):
             self.assertIn(phrase, skill)
         for phrase in ("UI before/after capture protocol", "Mandatory self-check", "Split Slider", "html_render"):
             self.assertIn(phrase, visual)
