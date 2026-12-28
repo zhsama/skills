@@ -10,8 +10,9 @@ Turn multi-turn agent work into a single scannable page a human can judge in **3
 
 ## When to use vs. skip
 
-- **Use** for plan/design reviews (**Plan Page**), finished deliveries (**Acceptance Page**), architecture/workflow comparisons, UI/visual changes, and genuine multi-option trade-offs.
-- **Skip** for simple factual questions, one-line repairs, internal refactors with no user-visible impact, or progress updates — answer directly in 1–3 plain sentences instead of wrapping trivial output in a card.
+- **Use Plan / Acceptance pages** for plan/design reviews (**Plan Page**), finished deliveries (**Acceptance Page**), architecture/workflow comparisons, UI/visual changes, and genuine multi-option trade-offs.
+- **For exploratory research or concept explanations** (e.g., explaining an architecture, protocol, or ML concept): open with a 1-sentence first-principles core, pair with a clean mechanism diagram or compact comparison table when structure/trade-offs matter, and **do not** apply Plan/Acceptance boilerplate (`needs_user` / verification gates).
+- **Skip cards completely** for simple factual questions, one-line repairs, internal refactors with no user-visible impact, or progress updates — answer directly in 1–3 plain sentences.
 
 ## Two page kinds and attention budgets
 
