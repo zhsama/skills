@@ -6,6 +6,8 @@ This repository contains skills created or customized for zhsama with assistance
 
 - `ablation-experiment` follows zhsama's workflow for proposing a controlled experiment, obtaining approval before execution, and verifying the original evidence.
 
+- `review-page` distills zhsama's attention-saving review and delivery page format for plans, UI before/after diffs, and acceptances across coding agents. Reorx's [Vibench](https://github.com/reorx/vibench) plan/acceptance page design (item budgets, choice-titled `needs_user` items, and mandatory image inspection before submission) informed its structure; the skill is written from scratch as pure Markdown with no runtime scripts.
+
 - `codex-downgrade` is based on the detector zhsama supplied on 2026-09-08. This repository maintains its model tiers and reporting. Its original author and upstream URL were not supplied.
 
 - `agent-conversation-coordination` records how zhsama uses Codex to coordinate with another agent in its original conversation. Discovery was checked against Claude Code 2.1.325; terminal delivery follows Ghostty's installed scripting dictionary. Exact-ID resume and transcript verification were also exercised with Antigravity CLI 1.5.17. No private transcripts, live session identifiers, or machine-specific paths are included.
